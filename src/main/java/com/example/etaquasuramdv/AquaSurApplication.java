@@ -1,4 +1,4 @@
-package com.example.etaquasuramdv.aplicacion;
+package com.example.etaquasuramdv;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -11,7 +11,7 @@ public class AquaSurApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(AquaSurApplication.class.getResource("aquasur-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
+        Scene scene = new Scene(fxmlLoader.load(), 800, 600);
         stage.setTitle("AquaSur");
         stage.setScene(scene);
         stage.show();

@@ -1,4 +1,4 @@
-package com.example.etaquasuramdv.aplicacion;
+package com.example.etaquasuramdv;
 
 import javafx.application.Application;
 

@@ -1,9 +1,9 @@
-package com.example.etaquasuramdv;
+package com.example.etaquasuramdv.aplicacion;
 
 import javafx.application.Application;
 
 public class Launcher {
     public static void main(String[] args) {
-        Application.launch(HelloApplication.class, args);
+        Application.launch(AquaSurApplication.class, args);
     }
 }

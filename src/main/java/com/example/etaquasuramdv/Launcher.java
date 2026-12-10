@@ -1,5 +1,6 @@
 package com.example.etaquasuramdv;
 
+import com.example.etaquasuramdv.model.LavadoSeco;
 import javafx.application.Application;
 
 public class Launcher {

@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="989.0" spacing="10.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox alignment="TOP_CENTER" prefHeight="720.0" prefWidth="1280.0" spacing="10.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
@@ -22,7 +22,7 @@
          <children>
             <Label text="Lavandería AquaSur">
                <font>
-                  <Font name="Iosevka NF Bold" size="24.0" />
+                  <Font name="Iosevka NF Bold" size="36.0" />
                </font>
             </Label>
             <Label text="Registro y administración de servicios" textFill="#808080">
@@ -78,7 +78,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" HBox.hgrow="ALWAYS" />
-                              <TextField maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
+                              <TextField maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="44.0" prefHeight="0.0" prefWidth="375.0">
@@ -89,7 +89,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" HBox.hgrow="ALWAYS" />
-                              <ComboBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
+                              <ComboBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="26.0" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="80.0" prefHeight="0.0" prefWidth="375.0">
@@ -100,7 +100,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" HBox.hgrow="ALWAYS" />
-                              <TextField maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
+                              <TextField maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="111.0" prefHeight="0.0" prefWidth="375.0">
@@ -111,7 +111,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" prefWidth="48.0" HBox.hgrow="ALWAYS" />
-                              <ComboBox layoutX="263.0" layoutY="10.0" maxWidth="1.7976931348623157E308" />
+                              <ComboBox layoutX="263.0" layoutY="10.0" maxWidth="1.7976931348623157E308" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="142.0" prefHeight="0.0" prefWidth="375.0">
@@ -122,7 +122,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" HBox.hgrow="ALWAYS" />
-                              <ComboBox maxWidth="1.7976931348623157E308" />
+                              <ComboBox maxWidth="1.7976931348623157E308" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="173.0" prefHeight="0.0" prefWidth="375.0">
@@ -133,7 +133,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" HBox.hgrow="ALWAYS" />
-                              <TextField maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
+                              <TextField maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="200.0" />
                            </children>
                         </HBox>
                      </children>
@@ -142,7 +142,7 @@
                      <children>
                         <HBox prefHeight="0.0" prefWidth="375.0">
                            <children>
-                              <Label text="Datos del lavado por peso">
+                              <Label text="Datos del lavado">
                                  <font>
                                     <Font name="Iosevka NF Bold" size="18.0" />
                                  </font>
@@ -151,24 +151,42 @@
                         </HBox>
                         <HBox layoutX="10.0" layoutY="10.0" prefHeight="0.0" prefWidth="375.0">
                            <children>
-                              <Label prefHeight="49.0" prefWidth="54.0" text="Peso (kg)">
+                              <Label maxHeight="1.7976931348623157E308" text="Peso (kg)">
                                  <font>
                                     <Font name="Iosevka NF" size="12.0" />
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" prefWidth="54.0" HBox.hgrow="ALWAYS" />
-                              <TextField prefHeight="0.0" prefWidth="162.0" />
+                              <TextField prefHeight="0.0" prefWidth="200.0" />
                            </children>
                         </HBox>
-                        <HBox layoutX="10.0" layoutY="38.0" prefHeight="0.0" prefWidth="375.0">
+                        <HBox layoutX="16.0" layoutY="44.0" prefHeight="0.0" prefWidth="375.0">
                            <children>
-                              <Label text="Tarifa: $3500 por kilogramo" textFill="#808080">
+                              <Label maxHeight="1.7976931348623157E308" text="Categoría">
                                  <font>
                                     <Font name="Iosevka NF" size="12.0" />
                                  </font>
                               </Label>
+                              <Pane prefHeight="26.0" prefWidth="54.0" HBox.hgrow="ALWAYS" />
+                              <ComboBox prefWidth="200.0" />
                            </children>
                         </HBox>
+                        <HBox layoutX="16.0" layoutY="80.0" prefHeight="0.0" prefWidth="375.0">
+                           <children>
+                              <Label maxHeight="1.7976931348623157E308" text="Cantidad">
+                                 <font>
+                                    <Font name="Iosevka NF" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Pane prefHeight="26.0" prefWidth="54.0" HBox.hgrow="ALWAYS" />
+                              <TextField prefHeight="0.0" prefWidth="200.0" />
+                           </children>
+                        </HBox>
+                        <Label text="Comentario" textFill="#808080">
+                           <font>
+                              <Font name="Iosevka NF" size="12.0" />
+                           </font>
+                        </Label>
                      </children>
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -288,7 +306,7 @@
                         <HBox prefWidth="524.0" spacing="5.0">
                            <children>
                               <TextField maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
-                              <ComboBox />
+                              <ComboBox prefWidth="200.0" />
                               <Button maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="Registrar orden">
                                  <font>
                                     <Font name="Iosevka NF" size="12.0" />
@@ -305,13 +323,13 @@
                   </VBox>
                   <TableView maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
                      <columns>
-                        <TableColumn />
-                        <TableColumn />
-                        <TableColumn />
-                        <TableColumn />
-                        <TableColumn />
-                        <TableColumn />
-                        <TableColumn />
+                        <TableColumn prefWidth="120.0" />
+                        <TableColumn prefWidth="120.0" />
+                        <TableColumn prefWidth="120.0" />
+                        <TableColumn prefWidth="120.0" />
+                        <TableColumn prefWidth="120.0" />
+                        <TableColumn prefWidth="120.0" />
+                        <TableColumn prefWidth="120.0" />
                      </columns>
                   </TableView>
                   <Label text="Seleccione una orden para consultar su detalle o realizar una operación." textFill="#808080">
@@ -324,7 +342,7 @@
                      <children>
                         <VBox HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="órdenes visualizadas">
+                              <Label text="Cantidad de órdenes visualizadas">
                                  <font>
                                     <Font name="Iosevka NF" size="12.0" />
                                  </font>

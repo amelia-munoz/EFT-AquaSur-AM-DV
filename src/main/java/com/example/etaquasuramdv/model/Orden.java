@@ -61,12 +61,6 @@ public abstract class Orden implements ICalculable{
     }
 
     //Metodos
-    public void cambiarEstado() {
-        if (getEstado() == EEstado.PENDIENTE) {
-            setEstado(EEstado.ENTREGADO);
-        }
-    }
-
     @Override
     public String toString() {
         final StringBuilder sb = new StringBuilder("Orden{");
@@ -77,5 +71,11 @@ public abstract class Orden implements ICalculable{
         sb.append(", estado=").append(estado);
         sb.append('}');
         return sb.toString();
+    }
+
+    public void cambiarEstado() {
+        if (getEstado() == EEstado.PENDIENTE) {
+            setEstado(EEstado.ENTREGADO);
+        }
     }
 }

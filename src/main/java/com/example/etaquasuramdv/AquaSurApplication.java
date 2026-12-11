@@ -11,7 +11,7 @@ public class AquaSurApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(AquaSurApplication.class.getResource("aquasur-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 800, 600);
+        Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
         stage.setTitle("AquaSur");
         stage.setScene(scene);
         stage.show();

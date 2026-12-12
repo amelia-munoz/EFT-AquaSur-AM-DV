@@ -1,14 +1,25 @@
 package com.example.etaquasuramdv.model;
 
 public enum ECategoria {
-    CAMISA(2500), PANTALON(3000), CHAQUETA(5000), ABRIGO(7000);
+    CAMISA("Camisa", 2500),
+    PANTALON("Pantalón", 3000),
+    CHAQUETA("Chaqueta", 5000),
+    ABRIGO("Abrigo", 7000);
 
+    private final String descripcion;
     private final int valor;
 
-    ECategoria(int valor) {
+    ECategoria(String descripcion, int valor) {
+        this.descripcion = descripcion;
         this.valor = valor;
     }
+
     public int getValor() {
         return valor;
+    }
+
+    @Override
+    public String toString() {
+        return descripcion;
     }
 }

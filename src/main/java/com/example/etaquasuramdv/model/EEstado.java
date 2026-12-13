@@ -2,7 +2,7 @@ package com.example.etaquasuramdv.model;
 
 public enum EEstado {
     PENDIENTE("Pendiente"),
-    ENTREGADO("Entregado");
+    ENTREGADA("Entregada");
 
     private final String descripcion;
 

@@ -37,6 +37,8 @@ public abstract class Orden implements ICalculable{
     public EEstado getEstado() {
         return estado;
     }
+    public double getValorFinal() { return calculoFinal(); }
+    public abstract double getValorBase();
 
     //Setters
     public void setCodigo(String codigo) {
@@ -61,21 +63,9 @@ public abstract class Orden implements ICalculable{
     }
 
     //Metodos
-    @Override
-    public String toString() {
-        final StringBuilder sb = new StringBuilder("Orden{");
-        sb.append("codigo='").append(codigo).append('\'');
-        sb.append(", fechaIngreso=").append(fechaIngreso);
-        sb.append(", servicio=").append(servicio);
-        sb.append(", modalidad=").append(modalidad);
-        sb.append(", estado=").append(estado);
-        sb.append('}');
-        return sb.toString();
-    }
-
     public void cambiarEstado() {
         if (getEstado() == EEstado.PENDIENTE) {
-            setEstado(EEstado.ENTREGADO);
+            setEstado(EEstado.ENTREGADA);
         }
     }
 }

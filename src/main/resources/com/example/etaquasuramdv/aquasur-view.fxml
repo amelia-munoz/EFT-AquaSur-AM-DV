@@ -18,14 +18,17 @@
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
    <children>
-      <VBox prefHeight="0.0" prefWidth="760.0">
+      <VBox prefHeight="0.0" prefWidth="1240.0">
          <children>
-            <Label text="Lavandería AquaSur">
+            <Label prefHeight="0.0" prefWidth="362.0" text="Lavandería AquaSur">
                <font>
                   <Font name="System Bold" size="36.0" />
                </font>
+               <VBox.margin>
+                  <Insets top="-10.0" />
+               </VBox.margin>
             </Label>
-            <Label text="Registro y administración de servicios" textFill="#808080">
+            <Label prefHeight="0.0" prefWidth="213.0" text="Registro y administración de servicios" textFill="#808080">
                <font>
                   <Font name="" size="12.0" />
                </font>
@@ -34,22 +37,17 @@
       </VBox>
       <HBox prefHeight="0.0" prefWidth="760.0" spacing="10.0">
          <children>
-            <Button fx:id="btnOrden" onAction="#mostrarOrdenes" maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="Órdenes de servicio">
+            <Button fx:id="btnOrden" maxHeight="1.7976931348623157E308" mnemonicParsing="false" onAction="#mostrarOrdenes" text="Órdenes de servicio">
                <font>
                   <Font name="" size="12.0" />
                </font>
             </Button>
-            <Button fx:id="btnCliente" onAction="#mostrarClientes" maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="Clientes">
+            <Button fx:id="btnCliente" maxHeight="1.7976931348623157E308" mnemonicParsing="false" onAction="#mostrarClientes" text="Clientes">
                <font>
                   <Font name="" size="12.0" />
                </font>
             </Button>
             <Pane prefHeight="0.0" prefWidth="418.0" HBox.hgrow="ALWAYS" />
-            <Button maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="Restablecer datos">
-               <font>
-                  <Font name="" size="12.0" />
-               </font>
-            </Button>
          </children>
       </HBox>
       <HBox prefHeight="498.0" prefWidth="760.0" spacing="10.0">
@@ -157,7 +155,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" prefWidth="54.0" HBox.hgrow="ALWAYS" />
-                              <TextField prefHeight="0.0" prefWidth="200.0" />
+                              <TextField fx:id="txtPeso" prefHeight="0.0" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <Label text="Tarifa: $3.500 por kilogramo." textFill="#808080">
@@ -200,7 +198,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" prefWidth="54.0" HBox.hgrow="ALWAYS" />
-                              <TextField prefHeight="0.0" prefWidth="200.0" />
+                              <TextField fx:id="txtCantidad" prefHeight="0.0" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <Label text="Una sola categoría por orden." textFill="#808080">
@@ -240,7 +238,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="17.0" prefWidth="69.0" HBox.hgrow="ALWAYS" />
-                              <Label layoutX="10.0" layoutY="10.0" text="\$0">
+                              <Label fx:id="lblValorBase" layoutX="10.0" layoutY="10.0" text="\$0">
                                  <font>
                                     <Font name="" size="12.0" />
                                  </font>
@@ -255,7 +253,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="17.0" prefWidth="69.0" HBox.hgrow="ALWAYS" />
-                              <Label text="\$0">
+                              <Label fx:id="lblDescuento" text="\$0">
                                  <font>
                                     <Font name="" size="12.0" />
                                  </font>
@@ -270,7 +268,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="17.0" prefWidth="69.0" HBox.hgrow="ALWAYS" />
-                              <Label text="\$0">
+                              <Label fx:id="lblRecargo" text="\$0">
                                  <font>
                                     <Font name="" size="12.0" />
                                  </font>
@@ -286,7 +284,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="17.0" prefWidth="69.0" HBox.hgrow="ALWAYS" />
-                              <Label text="\$0">
+                              <Label fx:id="lblValorFinal" text="\$0">
                                  <font>
                                     <Font name="" size="12.0" />
                                  </font>
@@ -303,13 +301,13 @@
                   </VBox>
                   <HBox fillHeight="false" layoutX="10.0" layoutY="210.0" prefHeight="0.0" prefWidth="375.0">
                      <children>
-                        <Button mnemonicParsing="false" prefHeight="0.0" prefWidth="106.0" text="Registrar orden">
+                        <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#handleRegistrar" prefHeight="25.0" prefWidth="200.0" text="Registrar orden">
                            <font>
                               <Font name="" size="12.0" />
                            </font>
                         </Button>
-                        <Pane prefHeight="25.0" prefWidth="115.0" HBox.hgrow="ALWAYS" />
-                        <Button layoutX="10.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Limpiar">
+                        <Pane prefHeight="25.0" prefWidth="29.0" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnLimpiar" layoutX="10.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLimpiar" text="Limpiar">
                            <font>
                               <Font name="" size="12.0" />
                            </font>
@@ -419,7 +417,7 @@
                </children>
             </VBox>
             <Separator orientation="VERTICAL" prefHeight="200.0" />
-            <VBox prefHeight="112.0" prefWidth="579.0" spacing="10.0" HBox.hgrow="ALWAYS">
+            <VBox prefHeight="755.0" prefWidth="580.0" spacing="10.0" HBox.hgrow="ALWAYS">
                <children>
                   <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="10.0">
                      <children>
@@ -436,7 +434,7 @@
                            <children>
                               <TextField maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
                               <ComboBox prefWidth="200.0" />
-                              <Button maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="Registrar orden">
+                              <Button maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="Buscar">
                                  <font>
                                     <Font name="" size="12.0" />
                                  </font>
@@ -450,15 +448,15 @@
                         </HBox>
                      </children>
                   </VBox>
-                  <TableView maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
+                  <TableView fx:id="tableViewOrdenes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
                      <columns>
-                        <TableColumn prefWidth="120.0" />
-                        <TableColumn prefWidth="120.0" />
-                        <TableColumn prefWidth="120.0" />
-                        <TableColumn prefWidth="120.0" />
-                        <TableColumn prefWidth="120.0" />
-                        <TableColumn prefWidth="120.0" />
-                        <TableColumn prefWidth="120.0" />
+                        <TableColumn fx:id="columnCodigo" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Código" />
+                        <TableColumn fx:id="columnCliente" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Cliente" />
+                        <TableColumn fx:id="columnFecha" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Fecha" />
+                        <TableColumn fx:id="columnServicio" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Servicio" />
+                        <TableColumn fx:id="columnModalidad" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Modalidad" />
+                        <TableColumn fx:id="columnEstado" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Estado" />
+                        <TableColumn fx:id="columnValorFinal" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Valor final" />
                      </columns>
                   </TableView>
                   <Label text="Seleccione una orden para consultar su detalle o realizar una operación." textFill="#808080">
@@ -483,24 +481,25 @@
                               </Label>
                            </children>
                         </VBox>
-                        <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Modificar">
+                        <Button fx:id="btnModificar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleEditar" text="Modificar">
                            <font>
                               <Font name="" size="12.0" />
                            </font>
                         </Button>
-                        <Button layoutX="555.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Eliminar">
+                        <Button fx:id="btnEliminar" layoutX="555.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleEliminar" text="Eliminar">
                            <font>
                               <Font name="" size="12.0" />
                            </font>
                         </Button>
-                        <Button layoutX="555.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Marcar entregada">
+                        <Button fx:id="btnEntregada" layoutX="555.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#marcarEntregada" text="Marcar entregada">
                            <font>
                               <Font name="" size="12.0" />
                            </font>
                         </Button>
                      </children>
                   </HBox>
-               </children></VBox>
+               </children>
+            </VBox>
          </children>
       </HBox>
    </children>

@@ -6,7 +6,6 @@ public class LavadoSeco extends Orden{
 
     private ECategoria categoria;
     private int cantidadCategoria;
-    private double valorBase;
 
     //Constructor vacío
     public LavadoSeco() {
@@ -17,7 +16,6 @@ public class LavadoSeco extends Orden{
         setServicio(ETipoServicio.LAVADO_SECO);
         setCategoria(categoria);
         setCantidadCategoria(cantidadCategoria);
-        setValorBase(valorBase);
     }
 
     //Getters
@@ -28,32 +26,18 @@ public class LavadoSeco extends Orden{
         return cantidadCategoria;
     }
     public double getValorBase() {
-        return valorBase;
+        return categoria.getValor() * cantidadCategoria;
     }
 
     //Setters
     public void setCategoria(ECategoria categoria) {
         this.categoria = categoria;
     }
-    public void setValorBase(double valorBase) {
-        this.valorBase = this.categoria.getValor() * getCantidadCategoria();
-    }
     public void setCantidadCategoria(int cantidadCategoria) {
         this.cantidadCategoria = cantidadCategoria;
     }
 
     // Métodos
-    @Override
-    public String toString() {
-        final StringBuilder sb = new StringBuilder("LavadoSeco{");
-        sb.append(super.toString());
-        sb.append("categoria=").append(categoria);
-        sb.append(", valorBase=").append(valorBase);
-        sb.append(", valorTotal=").append(calculoFinal());
-        sb.append('}');
-        return sb.toString();
-    }
-
     @Override
     public double calculoDescuento() {
         if(getValorBase() >= 30000) {
@@ -63,7 +47,6 @@ public class LavadoSeco extends Orden{
             return 0;
         }
     }
-
     @Override
     public double calculoRecargo() {
         if(getModalidad() == EModalidad.EXPRESS) {
@@ -73,7 +56,6 @@ public class LavadoSeco extends Orden{
             return 0;
         }
     }
-
     @Override
     public double calculoFinal() {
         return getValorBase() - calculoDescuento() + calculoRecargo();

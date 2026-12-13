@@ -4,7 +4,6 @@ import java.time.LocalDate;
 
 public class LavadoPeso extends Orden{
     private double peso;
-    private double valorBase;
 
     //Constructor vacío
     public LavadoPeso() {
@@ -15,7 +14,6 @@ public class LavadoPeso extends Orden{
         super(codigo, fechaIngreso, modalidad);
         setServicio(ETipoServicio.LAVADO_PESO);
         setPeso(peso);
-        setValorBase(valorBase);
     }
 
     //Getters
@@ -23,7 +21,7 @@ public class LavadoPeso extends Orden{
         return peso;
     }
     public double getValorBase() {
-        return valorBase;
+        return peso * 3500;
     }
 
     //Setters
@@ -35,22 +33,7 @@ public class LavadoPeso extends Orden{
         }
     }
 
-    public void setValorBase(double valorBase) {
-        this.valorBase = getPeso() * 3500;
-    }
-
     // Métodos
-    @Override
-    public String toString() {
-        final StringBuilder sb = new StringBuilder("LavadoPeso{");
-        sb.append(super.toString());
-        sb.append("peso=").append(peso);
-        sb.append(", valorBase=").append(valorBase);
-        sb.append(", valorTotal=").append(calculoFinal());
-        sb.append('}');
-        return sb.toString();
-    }
-
     @Override
     public double calculoDescuento() {
         if(getValorBase() >= 30000) {
@@ -60,7 +43,6 @@ public class LavadoPeso extends Orden{
             return 0;
         }
     }
-
     @Override
     public double calculoRecargo() {
         if(getModalidad() == EModalidad.EXPRESS) {
@@ -70,7 +52,6 @@ public class LavadoPeso extends Orden{
             return 0;
         }
     }
-
     @Override
     public double calculoFinal() {
         return getValorBase() - calculoDescuento() + calculoRecargo();

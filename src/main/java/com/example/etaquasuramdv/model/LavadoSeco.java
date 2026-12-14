@@ -11,8 +11,8 @@ public class LavadoSeco extends Orden{
     public LavadoSeco() {
     }
     //Constructor sobrecargado
-    public LavadoSeco(String codigo, LocalDate fechaIngreso, EModalidad modalidad, ECategoria categoria, int cantidadCategoria) {
-        super(codigo, fechaIngreso, modalidad);
+    public LavadoSeco(String codigo, LocalDate fechaIngreso, EModalidad modalidad, Cliente cliente, ECategoria categoria, int cantidadCategoria) {
+        super(codigo, fechaIngreso, modalidad, cliente);
         setServicio(ETipoServicio.LAVADO_SECO);
         setCategoria(categoria);
         setCantidadCategoria(cantidadCategoria);

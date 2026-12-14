@@ -10,8 +10,8 @@ public class LavadoPeso extends Orden{
     }
 
     //Constructor sobrecargado
-    public LavadoPeso(String codigo, LocalDate fechaIngreso, EModalidad modalidad, double peso) {
-        super(codigo, fechaIngreso, modalidad);
+    public LavadoPeso(String codigo, LocalDate fechaIngreso, EModalidad modalidad, double peso, Cliente cliente) {
+        super(codigo, fechaIngreso, modalidad, cliente);
         setServicio(ETipoServicio.LAVADO_PESO);
         setPeso(peso);
     }
@@ -29,7 +29,7 @@ public class LavadoPeso extends Orden{
         if (peso >= 1) {
             this.peso = peso;
         } else {
-            throw new IllegalArgumentException("Ingrese un peso mayor o igual a 1 kg.");
+            throw new IllegalArgumentException("Ingrese un peso mayor o igual a 1 kg");
         }
     }
 

@@ -5,10 +5,10 @@ public class Cliente {
     private final String rut;
     private String nombres;
     private String apellidos;
-    private int telefono;
+    private String telefono;
     private String correo;
 
-    public Cliente(String rut, String nombres, String apellidos, int telefono, String correo) {
+    public Cliente(String rut, String nombres, String apellidos, String telefono, String correo) {
 
         //Dejé el validador aqui porque rut es final, ya que debe ser inmutable
         //matches: comprueba si algo coincide por completo segun un patron dado. retorna boolean
@@ -74,11 +74,11 @@ public class Cliente {
     }
 
 
-    public int getTelefono() {
+    public String getTelefono() {
         return telefono;
     }
 
-    public void setTelefono(int telefono) {
+    public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 

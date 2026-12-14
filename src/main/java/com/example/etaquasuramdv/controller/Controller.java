@@ -1,7 +1,6 @@
 package com.example.etaquasuramdv.controller;
 
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import com.example.etaquasuramdv.model.*;
 import javafx.collections.ObservableList;
@@ -9,7 +8,6 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 
-import javax.swing.*;
 import java.time.LocalDate;
 import static java.time.format.DateTimeFormatter.ofPattern;
 
@@ -36,6 +34,16 @@ public class Controller {
     private TextField txtPeso;
     @FXML
     private TextField txtCantidad;
+    @FXML
+    private TextField txtRut;
+    @FXML
+    private TextField txtNombres;
+    @FXML
+    private TextField txtApellidos;
+    @FXML
+    private TextField txtTelefono;
+    @FXML
+    private TextField txtCorreo;
 
     //Label
     @FXML
@@ -87,12 +95,17 @@ public class Controller {
 
     private ObservableList<Orden> ordenes = FXCollections.observableArrayList();
     private ObservableList<Cliente> clientes = FXCollections.observableArrayList();
-    private Orden editable;
+    private Orden ordenEditable;
+    private Cliente clienteEditable;
+    private Cliente amelia = new Cliente("19107331-2", "Amelia", "MunozFernandez", "+56952350320", "amelia.mzfz@gmail.com");
 
     //Initialize
     @FXML
     public void initialize() {
+
+        //Initialize órdenes
         this.txtCodigo.setPromptText("AQ-001");
+        this.cbCliente.setItems(clientes);
         this.txtFechaIngreso.setText(LocalDate.now().format(ofPattern("dd/MM/yyyy")));
         this.txtFechaIngreso.setEditable(false);
         this.cbTpServicio.valueProperty().addListener((obs, anterior, nuevo) -> mostrarTpServicio(nuevo));
@@ -112,7 +125,7 @@ public class Controller {
         this.cbModalidad.valueProperty().addListener((obs, a, n) -> actualizarDetalle());
         this.cbCategoria.valueProperty().addListener((obs, a, n) -> actualizarDetalle());
 
-        //Asociar columnas de tableview
+        //Asociar columnas de tableview de órdenes
         this.columnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         this.columnCliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
         this.columnFecha.setCellValueFactory(new PropertyValueFactory<>("fechaIngreso"));
@@ -125,6 +138,7 @@ public class Controller {
         actualizarDetalle();
         mostrarOrdenes();
         cargarOrden();
+        clientes.add(amelia);
 
     }
 
@@ -164,7 +178,7 @@ public class Controller {
             } catch (IllegalArgumentException e) {
                 throw new IllegalArgumentException("Ingrese un peso");
             }
-            return new LavadoPeso(codigo, fechaIngreso, modalidad, peso);
+            return new LavadoPeso(codigo, fechaIngreso, modalidad, peso, clienteEditable);
         } else {
             ECategoria categoria = this.cbCategoria.getValue();
             int cantidad = 0;
@@ -173,7 +187,7 @@ public class Controller {
             } catch (IllegalArgumentException e) {
                 throw new IllegalArgumentException("Ingrese una cantidad");
             }
-            return new LavadoSeco(codigo, fechaIngreso, modalidad, categoria, cantidad);
+            return new LavadoSeco(codigo, fechaIngreso, modalidad, clienteEditable, categoria, cantidad);
         }
     }
 
@@ -183,7 +197,12 @@ public class Controller {
         this.txtCodigo.setText("");
         this.txtPeso.setText("");
         this.txtCantidad.setText("");
-        this.editable = null;
+        this.ordenEditable = null;
+        this.txtRut.setText("");
+        this.txtNombres.setText("");
+        this.txtApellidos.setText("");
+        this.txtTelefono.setText("");
+        this.txtCorreo.setText("");
     }
 
     //Actualización de detalle en tiempo real
@@ -219,18 +238,18 @@ public class Controller {
     //Eliminar
     @FXML
     void handleEliminar() {
-        this.editable = this.tableViewOrdenes.getSelectionModel().getSelectedItem();
-        this.tableViewOrdenes.getItems().remove(this.editable);
+        this.ordenEditable = this.tableViewOrdenes.getSelectionModel().getSelectedItem();
+        this.tableViewOrdenes.getItems().remove(this.ordenEditable);
         handleLimpiar();
     }
 
     //Marcar entregada
     @FXML
     void marcarEntregada() {
-        this.editable = this.tableViewOrdenes.getSelectionModel().getSelectedItem();
-        editable.cambiarEstado();
+        this.ordenEditable = this.tableViewOrdenes.getSelectionModel().getSelectedItem();
+        ordenEditable.cambiarEstado();
         tableViewOrdenes.refresh();
-        txtEstado.setText(String.valueOf(editable.getEstado()));
+        txtEstado.setText(String.valueOf(ordenEditable.getEstado()));
     }
 
     //Cargar orden
@@ -263,7 +282,7 @@ public class Controller {
         if (seleccionada == null || seleccionada.getEstado() != EEstado.PENDIENTE) {
             return;
         }
-        editable = seleccionada;
+        ordenEditable = seleccionada;
         btnRegistrar.setText("Guardar cambios");
     }
 }

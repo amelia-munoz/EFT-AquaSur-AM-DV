@@ -301,13 +301,13 @@
                   </VBox>
                   <HBox fillHeight="false" layoutX="10.0" layoutY="210.0" prefHeight="0.0" prefWidth="375.0">
                      <children>
-                        <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#handleRegistrar" prefHeight="25.0" prefWidth="200.0" text="Registrar orden">
+                        <Button fx:id="btnRegistrarOrden" mnemonicParsing="false" onAction="#handleRegistrar" prefHeight="25.0" prefWidth="200.0" text="Registrar orden">
                            <font>
                               <Font name="" size="12.0" />
                            </font>
                         </Button>
                         <Pane prefHeight="25.0" prefWidth="29.0" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnLimpiar" layoutX="10.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLimpiar" text="Limpiar">
+                        <Button fx:id="btnLimpiarOrden" layoutX="10.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLimpiar" text="Limpiar">
                            <font>
                               <Font name="" size="12.0" />
                            </font>
@@ -340,7 +340,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" prefWidth="50.0" HBox.hgrow="ALWAYS" />
-                              <TextField prefWidth="200.0" />
+                              <TextField fx:id="txtRut" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="44.0" prefHeight="0.0" prefWidth="375.0">
@@ -351,7 +351,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" prefWidth="50.0" HBox.hgrow="ALWAYS" />
-                              <TextField prefWidth="200.0" />
+                              <TextField fx:id="txtNombres" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="80.0" prefHeight="0.0" prefWidth="375.0">
@@ -362,7 +362,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" prefWidth="50.0" HBox.hgrow="ALWAYS" />
-                              <TextField prefWidth="200.0" />
+                              <TextField fx:id="txtApellidos" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="111.0" prefHeight="0.0" prefWidth="375.0">
@@ -373,7 +373,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" prefWidth="50.0" HBox.hgrow="ALWAYS" />
-                              <TextField prefWidth="200.0" />
+                              <TextField fx:id="txtTelefono" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="142.0" prefHeight="0.0" prefWidth="375.0">
@@ -384,7 +384,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" prefWidth="50.0" HBox.hgrow="ALWAYS" />
-                              <TextField prefWidth="200.0" />
+                              <TextField fx:id="txtCorreo" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="173.0" prefHeight="0.0" prefWidth="375.0">
@@ -401,13 +401,13 @@
                   </VBox>
                   <HBox fillHeight="false" layoutX="10.0" layoutY="210.0" prefHeight="0.0" prefWidth="375.0">
                      <children>
-                        <Button mnemonicParsing="false" text="Registrar cliente">
+                        <Button fx:id="btnRegistrarCliente" mnemonicParsing="false" text="Registrar cliente">
                            <font>
                               <Font name="" size="12.0" />
                            </font>
                         </Button>
                         <Pane prefHeight="25.0" prefWidth="76.0" HBox.hgrow="ALWAYS" />
-                        <Button layoutX="10.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Limpiar">
+                        <Button fx:id="btnLimpiarCliente" layoutX="10.0" layoutY="10.0" onAction="#handleLimpiar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Limpiar">
                            <font>
                               <Font name="" size="12.0" />
                            </font>

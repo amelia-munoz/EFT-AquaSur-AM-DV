@@ -8,16 +8,18 @@ public abstract class Orden implements ICalculable{
     private ETipoServicio servicio;
     private EModalidad modalidad;
     private EEstado estado;
+    private Cliente cliente;
 
     //Constructor vacío
     public Orden() {
     }
 
     //Constructor sobrecargado
-    public Orden(String codigo, LocalDate fechaIngreso, EModalidad modalidad) {
+    public Orden(String codigo, LocalDate fechaIngreso, EModalidad modalidad, Cliente cliente) {
         setCodigo(codigo);
         setFechaIngreso(fechaIngreso);
         setModalidad(modalidad);
+        setCliente(cliente);
         this.estado = EEstado.PENDIENTE;
     }
 
@@ -37,6 +39,9 @@ public abstract class Orden implements ICalculable{
     public EEstado getEstado() {
         return estado;
     }
+    public Cliente getCliente() {
+        return cliente;
+    }
     public double getValorFinal() { return calculoFinal(); }
     public abstract double getValorBase();
 
@@ -46,7 +51,7 @@ public abstract class Orden implements ICalculable{
             this.codigo = codigo;
         }
         else {
-            throw new IllegalArgumentException("Ingrese un código.");
+            throw new IllegalArgumentException("Ingrese un código");
         }
     }
     public void setFechaIngreso(LocalDate fechaIngreso) {
@@ -60,6 +65,14 @@ public abstract class Orden implements ICalculable{
     }
     public void setEstado(EEstado estado) {
         this.estado = estado;
+    }
+    public void setCliente(Cliente cliente) {
+        if (cliente != null) {
+            this.cliente = cliente;
+        }
+        else {
+            throw new IllegalArgumentException("Debe seleccionar un cliente");
+        }
     }
 
     //Metodos

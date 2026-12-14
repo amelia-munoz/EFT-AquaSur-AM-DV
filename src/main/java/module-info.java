@@ -2,6 +2,7 @@ module com.example.etaquasuramdv {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.desktop;
+    requires java.sql;
 
 
     opens com.example.etaquasuramdv to javafx.fxml;

@@ -451,6 +451,9 @@ public class Controller {
     void marcarEntregada() {
         Orden orden = tableViewOrdenes.getSelectionModel().getSelectedItem();
         try {
+            if (!confirmar("¿Cambiar estado de la orden?")) {
+                return;
+            }
             orden.cambiarEstado();
             ordenDAO.update(orden);
         } catch (SQLException e) {

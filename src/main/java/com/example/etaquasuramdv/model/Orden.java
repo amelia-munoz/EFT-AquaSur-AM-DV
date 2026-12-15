@@ -1,6 +1,10 @@
 package com.example.etaquasuramdv.model;
 
+import com.example.etaquasuramdv.dao.OrdenDAO;
+
+import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.List;
 
 public abstract class Orden implements ICalculable{
     private String codigo;
@@ -80,5 +84,20 @@ public abstract class Orden implements ICalculable{
         if (getEstado() == EEstado.PENDIENTE) {
             setEstado(EEstado.ENTREGADA);
         }
+    }
+    public void crear() throws SQLException {
+        OrdenDAO dao = new OrdenDAO();
+    }
+    public List<Orden> leer() throws SQLException {
+        OrdenDAO dao = new OrdenDAO();
+        return dao.read();
+    }
+    public void actualizar() throws SQLException {
+        OrdenDAO dao = new OrdenDAO();
+        dao.update(this);
+    }
+    public void eliminar() throws SQLException {
+        OrdenDAO dao = new OrdenDAO();
+        dao.delete(this);
     }
 }

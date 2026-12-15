@@ -1,5 +1,7 @@
 package com.example.etaquasuramdv.controller;
 
+import com.example.etaquasuramdv.dao.ClienteDAO;
+import com.example.etaquasuramdv.dao.OrdenDAO;
 import javafx.fxml.FXML;
 import javafx.collections.FXCollections;
 import com.example.etaquasuramdv.model.*;
@@ -10,6 +12,7 @@ import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.layout.VBox;
 import javafx.util.converter.FormatStringConverter;
 import javafx.util.converter.LocalDateStringConverter;
+import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.util.Locale;
@@ -148,12 +151,25 @@ public class Controller {
     private final ObservableList<Orden> ordenes = FXCollections.observableArrayList();
     private final ObservableList<Cliente> clientes = FXCollections.observableArrayList();
     private final NumberFormat formato = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("es-CL"));
+    private final ClienteDAO clienteDAO = new ClienteDAO();
+    private final OrdenDAO ordenDAO = new OrdenDAO();
     private Orden ordenEditable;
     private Cliente clienteEditable;
+    private void cargarDB() {
+        try {
+            clientes.setAll(clienteDAO.read());
+            ordenes.setAll(ordenDAO.read());
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "No se pudieron cargar los datos").showAndWait();
+        }
+    }
 
     //Initialize
     @FXML
     public void initialize() {
+
+        //Cargar base de datos
+        cargarDB();
 
         //Prompts orden
         this.txtCodigo.setPromptText("AQ-001");
@@ -212,6 +228,7 @@ public class Controller {
         this.btnModificarCliente.setDisable(true);
         this.btnEliminarCliente.setDisable(true);
 
+        //Establecer defaults
         mostrarOrdenes();
         mostrarTpServicio(ETipoServicio.LAVADO_PESO);
         actualizarDetalle();
@@ -223,7 +240,7 @@ public class Controller {
         vbox.setManaged(visible);
     }
 
-    //Pestañas de órdenes y clientes
+    // Pestaña de órdenes
     @FXML
     private void mostrarOrdenes() {
         mostrar(vbOrden, true);
@@ -232,6 +249,7 @@ public class Controller {
         mostrar(vbClientesRegistrados, false);
     }
 
+    // Pestaña de clientes
     @FXML
     private void mostrarClientes() {
         mostrar(vbCliente, true);
@@ -394,7 +412,7 @@ public class Controller {
                 if (existeCodigo(txtCodigo.getText())) {
                     throw new IllegalArgumentException("Ya existe una orden con ese código");
                 }
-                ordenes.add(crearOrden(txtCodigo.getText()));
+                ordenDAO.create(crearOrden(txtCodigo.getText()));
             } else {
                 crearOrden(ordenEditable.getCodigo());
                 this.ordenEditable.setCliente(cbCliente.getValue());
@@ -405,21 +423,29 @@ public class Controller {
                     ((LavadoSeco) ordenEditable).setCategoria(cbCategoria.getValue());
                     ((LavadoSeco) ordenEditable).setCantidadCategoria(Integer.parseInt(txtCantidad.getText()));
                 }
+                ordenDAO.update(ordenEditable);
             }
-            tableViewOrdenes.refresh();
-            actualizarDetalle();
+            cargarDB();
             handleLimpiar();
         } catch (IllegalArgumentException e) {
             new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+        } catch (SQLException e) {
+            cargarDB();
+            new Alert(Alert.AlertType.ERROR, "No se pudo registrar la orden").showAndWait();
         }
     }
 
     //Marcar orden entregada
     @FXML
     void marcarEntregada() {
-        this.ordenEditable = this.tableViewOrdenes.getSelectionModel().getSelectedItem();
-        ordenEditable.cambiarEstado();
-        tableViewOrdenes.refresh();
+        Orden orden = tableViewOrdenes.getSelectionModel().getSelectedItem();
+        try {
+            orden.cambiarEstado();
+            ordenDAO.update(orden);
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "No se pudo marcar como entregada").showAndWait();
+        }
+        cargarDB();
         handleLimpiar();
     }
 
@@ -484,8 +510,14 @@ public class Controller {
     //Eliminar orden
     @FXML
     void handleEliminarOrden() {
-        ordenes.remove(tableViewOrdenes.getSelectionModel().getSelectedItem());
-        handleLimpiar();
+        Orden orden = tableViewOrdenes.getSelectionModel().getSelectedItem();
+        try {
+            ordenDAO.delete(orden);
+            ordenes.remove(orden);
+            handleLimpiar();
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "No se pudo eliminar la orden").showAndWait();
+        }
     }
 
     //Filtro ordenes
@@ -541,27 +573,27 @@ public class Controller {
             String apellidos = txtApellidos.getText();
             String telefono = txtTelefono.getText();
             String correo = txtCorreo.getText();
+
             if (clienteEditable == null) {
                 if (existeRut(rut)) {
                     throw new IllegalArgumentException("Ya existe un cliente con ese RUT");
                 }
-                clientes.add(new Cliente(rut, nombres, apellidos, telefono, correo));
+                clienteDAO.create(new Cliente(rut, nombres, apellidos, telefono, correo));
             } else {
-                new Cliente(rut, nombres, apellidos, telefono, correo);
-                this.clienteEditable.setNombres(nombres);
-                this.clienteEditable.setApellidos(apellidos);
-                this.clienteEditable.setTelefono(telefono);
-                this.clienteEditable.setCorreo(correo);
-                int indice = clientes.indexOf(this.clienteEditable);
-                if (indice != -1) {
-                    clientes.set(indice, this.clienteEditable);
-                }
+                new Cliente(rut, nombres, apellidos, telefono, correo); // solo valida antes de modificar
+                clienteEditable.setNombres(nombres);
+                clienteEditable.setApellidos(apellidos);
+                clienteEditable.setTelefono(telefono);
+                clienteEditable.setCorreo(correo);
+                clienteDAO.update(clienteEditable);
             }
-            tableViewClientes.refresh();
-            tableViewOrdenes.refresh();
+            cargarDB();
             handleLimpiar();
         } catch (IllegalArgumentException e) {
             new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+        } catch (SQLException e) {
+            cargarDB();
+            new Alert(Alert.AlertType.ERROR, "No se pudo guardar el cliente").showAndWait();
         }
     }
 
@@ -608,13 +640,18 @@ public class Controller {
     void handleEliminarCliente() {
         Cliente cliente = tableViewClientes.getSelectionModel().getSelectedItem();
         for (Orden o : ordenes) {
-            if (o.getCliente() == cliente) {
+            if (o.getCliente().getRut().equalsIgnoreCase(cliente.getRut())) {
                 new Alert(Alert.AlertType.ERROR, "El cliente tiene órdenes registradas").showAndWait();
                 return;
             }
         }
-        clientes.remove(cliente);
-        handleLimpiar();
+        try {
+            clienteDAO.delete(cliente);
+            cargarDB();
+            handleLimpiar();
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "No se pudo eliminar el cliente").showAndWait();
+        }
     }
 
     //Buscar cliente

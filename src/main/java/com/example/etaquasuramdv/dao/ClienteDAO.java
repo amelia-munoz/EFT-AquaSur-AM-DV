@@ -7,7 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ClientesDAO implements ICrudeable<Cliente> {
+public class ClienteDAO implements ICrudeable<Cliente> {
 
     @Override
     public void create(Cliente t) throws SQLException {
@@ -45,7 +45,7 @@ public class ClientesDAO implements ICrudeable<Cliente> {
     }
 
     @Override
-    public List<Cliente> list() throws SQLException {
+    public List<Cliente> read() throws SQLException {
         List<Cliente> lista = new ArrayList<>();
 
         String sql = "SELECT * FROM cliente";

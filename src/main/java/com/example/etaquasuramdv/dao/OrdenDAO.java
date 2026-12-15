@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class OrdenesDAO implements ICrudeable<Orden> {
+public class OrdenDAO implements ICrudeable<Orden> {
 
     @Override
     public void create(Orden t) throws SQLException {
@@ -53,7 +53,7 @@ public class OrdenesDAO implements ICrudeable<Orden> {
     }
 
     @Override
-    public List<Orden> list() throws SQLException {
+    public List<Orden> read() throws SQLException {
         List<Orden> lista = new ArrayList<>();
 
         String sql = "SELECT * FROM orden JOIN cliente ON orden.rut_cliente = cliente.rut";

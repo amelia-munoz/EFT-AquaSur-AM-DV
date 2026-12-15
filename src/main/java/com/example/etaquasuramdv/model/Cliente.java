@@ -1,6 +1,12 @@
 package com.example.etaquasuramdv.model;
 
 
+import com.example.etaquasuramdv.dao.ClienteDAO;
+import com.example.etaquasuramdv.dao.OrdenDAO;
+
+import java.sql.SQLException;
+import java.util.List;
+
 public class Cliente {
     private final String rut;
     private String nombres;
@@ -80,5 +86,20 @@ public class Cliente {
     @Override
     public String toString() {
         return this.nombres + " " + this.apellidos ;
+    }
+    public void crear() throws SQLException {
+        ClienteDAO dao = new ClienteDAO();
+    }
+    public List<Cliente> leer() throws SQLException {
+        ClienteDAO dao = new ClienteDAO();
+        return dao.read();
+    }
+    public void actualizar() throws SQLException {
+        ClienteDAO dao = new ClienteDAO();
+        dao.update(this);
+    }
+    public void eliminar() throws SQLException {
+        ClienteDAO dao = new ClienteDAO();
+        dao.delete(this);
     }
 }

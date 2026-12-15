@@ -13,7 +13,6 @@ public class ClienteDAO implements ICrudeable<Cliente> {
     public void create(Cliente t) throws SQLException {
         String sql = "INSERT INTO cliente (nombres, apellidos, telefono, correo, rut) " +
                 "VALUES (?,?,?,?,?)";
-
         try (Connection c = Conexion.conectar();
              PreparedStatement ps = c.prepareStatement(sql)) {
             cargarDatos(ps, t);
@@ -25,7 +24,6 @@ public class ClienteDAO implements ICrudeable<Cliente> {
     public void update(Cliente cliente) throws SQLException {
         String sql = "UPDATE cliente SET nombres=?, apellidos=?, telefono=?, correo=? " +
                 "WHERE rut=?";
-
         try (Connection c = Conexion.conectar();
              PreparedStatement ps = c.prepareStatement(sql)) {
             cargarDatos(ps, cliente);
@@ -36,7 +34,6 @@ public class ClienteDAO implements ICrudeable<Cliente> {
     @Override
     public void delete(Cliente cliente) throws SQLException {
         String sql = "DELETE FROM cliente WHERE rut=?";
-
         try (Connection c = Conexion.conectar();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, cliente.getRut());
@@ -47,13 +44,10 @@ public class ClienteDAO implements ICrudeable<Cliente> {
     @Override
     public List<Cliente> read() throws SQLException {
         List<Cliente> lista = new ArrayList<>();
-
         String sql = "SELECT * FROM cliente";
-
         try (Connection c = Conexion.conectar();
              PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
-
             //Cada fila del resultado devuelve un objeto de Cliente
             while (rs.next()) {
                 lista.add(new Cliente(rs.getString("rut"), rs.getString("nombres"),

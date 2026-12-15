@@ -3,9 +3,9 @@ package com.example.etaquasuramdv.model;
 import java.time.LocalDate;
 
 public abstract class Orden implements ICalculable {
-    private String codigo;
-    private LocalDate fechaIngreso;
-    private ETipoServicio servicio;
+    private final String codigo;
+    private final LocalDate fechaIngreso;
+    private final ETipoServicio servicio;
     private EModalidad modalidad;
     private EEstado estado = EEstado.PENDIENTE;
     private Cliente cliente;
@@ -15,16 +15,19 @@ public abstract class Orden implements ICalculable {
     private static final double DESCUENTO = 0.10;
     private static final double RECARGO_EXPRESS = 0.20;
 
-    //Constructor vacío
-    public Orden() {
-    }
-
     //Constructor sobrecargado
-    public Orden(String codigo, LocalDate fechaIngreso, EModalidad modalidad, Cliente cliente) {
-        setCodigo(codigo);
-        setFechaIngreso(fechaIngreso);
-        setModalidad(modalidad);
-        setCliente(cliente);
+    public Orden(String codigo, LocalDate fechaIngreso, ETipoServicio servicio, EModalidad modalidad, Cliente cliente) {
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("Ingrese un código");
+        }
+        this.codigo = codigo;
+        if (fechaIngreso == null) {
+            throw new IllegalArgumentException("Ingrese una fecha de ingreso");
+        }
+        this.fechaIngreso = fechaIngreso;
+        this.servicio = servicio;
+        this.setModalidad(modalidad);
+        this.setCliente(cliente);
     }
 
     //Getters
@@ -52,21 +55,6 @@ public abstract class Orden implements ICalculable {
     public abstract double getValorBase();
 
     //Setters
-    public void setCodigo(String codigo) {
-        if (codigo == null || codigo.isBlank()) {
-            throw new IllegalArgumentException("Ingrese un código");
-        }
-        this.codigo = codigo;
-    }
-    public void setFechaIngreso(LocalDate fechaIngreso) {
-        if (fechaIngreso == null) {
-            throw new IllegalArgumentException("Ingrese una fecha de ingreso");
-        }
-        this.fechaIngreso = fechaIngreso;
-    }
-    public void setServicio(ETipoServicio servicio) {
-        this.servicio = servicio;
-    }
     public void setModalidad(EModalidad modalidad) {
         if (modalidad == null) {
             throw new IllegalArgumentException("Debe seleccionar una modalidad");
@@ -87,17 +75,11 @@ public abstract class Orden implements ICalculable {
     }
 
     //Metodos
-    public boolean puedeEliminarse() {
-        return estado == EEstado.PENDIENTE;
-    }
-    public boolean puedeEntregarse() {
-        return estado == EEstado.PENDIENTE;
-    }
-    public boolean puedeModificarse() {
+    public boolean consultaEstado() {
         return estado == EEstado.PENDIENTE;
     }
     public void cambiarEstado() {
-        if (!puedeEntregarse()) {
+        if (!consultaEstado()) {
             throw new IllegalArgumentException("La orden ya fue entregada");
         }
         setEstado(EEstado.ENTREGADA);

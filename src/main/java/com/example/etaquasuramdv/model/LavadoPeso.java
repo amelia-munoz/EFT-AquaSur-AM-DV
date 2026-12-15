@@ -8,16 +8,10 @@ public class LavadoPeso extends Orden{
     //Constante
     private static final double PRECIO_KG = 3500;
 
-    //Constructor vacío
-    public LavadoPeso() {
-        setServicio(ETipoServicio.LAVADO_PESO);
-    }
-
     //Constructor sobrecargado
     public LavadoPeso(String codigo, LocalDate fechaIngreso, EModalidad modalidad, double peso, Cliente cliente) {
-        super(codigo, fechaIngreso, modalidad, cliente);
-        setServicio(ETipoServicio.LAVADO_PESO);
-        setPeso(peso);
+        super(codigo, fechaIngreso, ETipoServicio.LAVADO_PESO, modalidad, cliente);
+        this.setPeso(peso);
     }
 
     //Getters

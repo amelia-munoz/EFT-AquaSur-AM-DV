@@ -15,38 +15,30 @@ public class OrdenDAO implements ICrudeable<Orden> {
         String sql = "INSERT INTO orden (fecha_ingreso, servicio, modalidad, estado, " +
                 "rut_cliente,peso, categoria, cantidad,codigo)" +
                 "VALUES (?,?,?,?,?,?,?,?,?)";
-
         try (Connection c = Conexion.conectar();
              PreparedStatement ps = c.prepareStatement(sql)) {
             cargarDatos(ps, t);
             ps.executeUpdate();
         }
-
     }
 
     @Override
     public void update(Orden orden) throws SQLException {
-
         String sql =
                 "UPDATE orden SET fecha_ingreso=?, servicio=?, modalidad=?,estado=?,"
                         + "rut_cliente=?, peso=?, categoria=?, cantidad=? WHERE codigo=?";
-
         try (Connection conexion = Conexion.conectar();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
             cargarDatos(ps, orden);
             ps.executeUpdate();
         }
-
-
     }
 
     @Override
     public void delete(Orden orden) throws SQLException {
         String sql = "DELETE FROM orden WHERE codigo=?";
-
         try (Connection c = Conexion.conectar();
              PreparedStatement ps = c.prepareStatement(sql)) {
-
             ps.setString(1, orden.getCodigo());
             ps.executeUpdate();
         }
@@ -55,21 +47,23 @@ public class OrdenDAO implements ICrudeable<Orden> {
     @Override
     public List<Orden> read() throws SQLException {
         List<Orden> lista = new ArrayList<>();
-
         String sql = "SELECT * FROM orden JOIN cliente ON orden.rut_cliente = cliente.rut";
 
         //Abrir conexion con base de datos
         try (Connection con = Conexion.conectar();
              PreparedStatement ps = con.prepareStatement(sql);
+
              //Ejecución de Query y devuelve resultados
              ResultSet rs = ps.executeQuery()) {
 
             //Lectura de cada fila del resulttado de la consulta
             while (rs.next()) {
+
                 //Rescatar datos según el nombre de la columna
                 String codigo = rs.getString("codigo");
                 LocalDate fecha = rs.getDate("fecha_ingreso").toLocalDate();
                 EModalidad modalidad = EModalidad.valueOf(rs.getString("modalidad"));
+
                 //Declaración sin objeto - Se adecua según la condicional de lavado
                 Orden o;
 
@@ -115,7 +109,5 @@ public class OrdenDAO implements ICrudeable<Orden> {
         }
 
         ps.setString(9, t.getCodigo());
-
     }
-
 }

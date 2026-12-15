@@ -8,8 +8,6 @@ public class Cliente {
     private String correo;
 
     public Cliente(String rut, String nombres, String apellidos, String telefono, String correo) {
-
-        //Dejé el validador aqui porque rut es final, ya que debe ser inmutable
         //matches: comprueba si algo coincide por completo segun un patron dado. retorna boolean
         //[]: UN SOLO carácter de los que están dentro (no se usan comas para separar, porque la coma tambien es un caracter)
         //{}: Cuantificador; Indica cuantas veces debe aparecer el elemento que esta antes

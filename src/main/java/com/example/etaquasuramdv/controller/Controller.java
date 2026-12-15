@@ -422,7 +422,7 @@ public class Controller {
                 }
                 ordenDAO.create(crearOrden(txtCodigo.getText()));
             } else {
-                if (!ordenEditable.puedeModificarse()) {
+                if (!ordenEditable.consultaEstado()) {
                     throw new IllegalArgumentException("No se puede modificar una orden entregada");
                 }
                 Orden temporal = crearOrden(ordenEditable.getCodigo());
@@ -453,7 +453,7 @@ public class Controller {
     void marcarEntregada() {
         Orden orden = tableViewOrdenes.getSelectionModel().getSelectedItem();
         if (orden == null) return;
-        if (!orden.puedeEntregarse()) {
+        if (!orden.consultaEstado()) {
             new Alert(Alert.AlertType.ERROR, "La orden ya fue entregada").showAndWait();
             return;
         }
@@ -484,9 +484,9 @@ public class Controller {
 
         this.ordenEditable = orden;
         this.btnRegistrarOrden.setDisable(true);
-        this.btnModificarOrden.setDisable(!orden.puedeModificarse());
-        this.btnEntregada.setDisable(!orden.puedeEntregarse());
-        this.btnEliminarOrden.setDisable(!orden.puedeEliminarse());
+        this.btnModificarOrden.setDisable(!orden.consultaEstado());
+        this.btnEntregada.setDisable(!orden.consultaEstado());
+        this.btnEliminarOrden.setDisable(!orden.consultaEstado());
 
         this.txtCodigo.setText(orden.getCodigo());
         this.cbCliente.setValue(orden.getCliente());
@@ -520,7 +520,7 @@ public class Controller {
     void handleEditarOrden() {
         Orden orden = tableViewOrdenes.getSelectionModel().getSelectedItem();
         if (orden == null) return;
-        if (!orden.puedeModificarse()) {
+        if (!orden.consultaEstado()) {
             new Alert(Alert.AlertType.ERROR, "No se puede modificar una orden entregada").showAndWait();
             return;
         }
@@ -540,7 +540,7 @@ public class Controller {
     void handleEliminarOrden() {
         Orden orden = tableViewOrdenes.getSelectionModel().getSelectedItem();
         if (orden == null) return;
-        if (!orden.puedeEliminarse()) {
+        if (!orden.consultaEstado()) {
             new Alert(Alert.AlertType.ERROR, "No se puede eliminar una orden entregada").showAndWait();
             return;
         }

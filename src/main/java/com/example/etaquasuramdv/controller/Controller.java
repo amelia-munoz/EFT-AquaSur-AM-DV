@@ -1,10 +1,7 @@
 package com.example.etaquasuramdv.controller;
 
-import com.example.etaquasuramdv.dao.ClienteDAO;
-import com.example.etaquasuramdv.dao.OrdenDAO;
 import javafx.fxml.FXML;
 import javafx.collections.FXCollections;
-import com.example.etaquasuramdv.model.*;
 import javafx.collections.ObservableList;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -12,6 +9,9 @@ import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.layout.VBox;
 import javafx.util.converter.FormatStringConverter;
 import javafx.util.converter.LocalDateStringConverter;
+import com.example.etaquasuramdv.model.*;
+import com.example.etaquasuramdv.dao.ClienteDAO;
+import com.example.etaquasuramdv.dao.OrdenDAO;
 import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.time.LocalDate;
@@ -422,17 +422,18 @@ public class Controller {
                 }
                 ordenDAO.create(crearOrden(txtCodigo.getText()));
             } else {
-                crearOrden(ordenEditable.getCodigo());
-                if (!confirmar("¿Guardar los cambios de la orden?")) {
-                    return;
+                if (!ordenEditable.puedeModificarse()) {
+                    throw new IllegalArgumentException("No se puede modificar una orden entregada");
                 }
-                this.ordenEditable.setCliente(cbCliente.getValue());
-                this.ordenEditable.setModalidad(cbModalidad.getValue());
-                if (ordenEditable instanceof LavadoPeso) {
-                    ((LavadoPeso) ordenEditable).setPeso(Double.parseDouble(txtPeso.getText()));
-                } else if (ordenEditable instanceof LavadoSeco) {
-                    ((LavadoSeco) ordenEditable).setCategoria(cbCategoria.getValue());
-                    ((LavadoSeco) ordenEditable).setCantidadCategoria(Integer.parseInt(txtCantidad.getText()));
+                Orden temporal = crearOrden(ordenEditable.getCodigo());
+                if (!confirmar("¿Guardar los cambios de la orden?")) { return; }
+                ordenEditable.setCliente(temporal.getCliente());
+                ordenEditable.setModalidad(temporal.getModalidad());
+                if (ordenEditable instanceof LavadoPeso lp && temporal instanceof LavadoPeso tp) {
+                    lp.setPeso(tp.getPeso());
+                } else if (ordenEditable instanceof LavadoSeco ls && temporal instanceof LavadoSeco ts) {
+                    ls.setCategoria(ts.getCategoria());
+                    ls.setCantidadCategoria(ts.getCantidadCategoria());
                 }
                 ordenDAO.update(ordenEditable);
             }
@@ -442,6 +443,7 @@ public class Controller {
             new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
         } catch (SQLException e) {
             cargarDB();
+            handleLimpiar();
             new Alert(Alert.AlertType.ERROR, "No se pudo registrar la orden").showAndWait();
         }
     }
@@ -450,12 +452,20 @@ public class Controller {
     @FXML
     void marcarEntregada() {
         Orden orden = tableViewOrdenes.getSelectionModel().getSelectedItem();
+        if (orden == null) return;
+        if (!orden.puedeEntregarse()) {
+            new Alert(Alert.AlertType.ERROR, "La orden ya fue entregada").showAndWait();
+            return;
+        }
         try {
             if (!confirmar("¿Cambiar estado de la orden?")) {
                 return;
             }
             orden.cambiarEstado();
             ordenDAO.update(orden);
+        } catch (IllegalArgumentException e) {
+            new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+            return;
         } catch (SQLException e) {
             new Alert(Alert.AlertType.ERROR, "No se pudo marcar como entregada").showAndWait();
         }
@@ -473,11 +483,10 @@ public class Controller {
         this.btnLimpiarOrden.setText("Limpiar");
 
         this.ordenEditable = orden;
-        boolean estaEntregada = (orden.getEstado() == EEstado.ENTREGADA);
         this.btnRegistrarOrden.setDisable(true);
-        this.btnModificarOrden.setDisable(estaEntregada);
-        this.btnEntregada.setDisable(estaEntregada);
-        this.btnEliminarOrden.setDisable(false);
+        this.btnModificarOrden.setDisable(!orden.puedeModificarse());
+        this.btnEntregada.setDisable(!orden.puedeEntregarse());
+        this.btnEliminarOrden.setDisable(!orden.puedeEliminarse());
 
         this.txtCodigo.setText(orden.getCodigo());
         this.cbCliente.setValue(orden.getCliente());
@@ -509,6 +518,12 @@ public class Controller {
     //Editar orden
     @FXML
     void handleEditarOrden() {
+        Orden orden = tableViewOrdenes.getSelectionModel().getSelectedItem();
+        if (orden == null) return;
+        if (!orden.puedeModificarse()) {
+            new Alert(Alert.AlertType.ERROR, "No se puede modificar una orden entregada").showAndWait();
+            return;
+        }
         this.cbCliente.setDisable(false);
         this.cbModalidad.setDisable(false);
         this.txtPeso.setEditable(true);
@@ -524,12 +539,17 @@ public class Controller {
     @FXML
     void handleEliminarOrden() {
         Orden orden = tableViewOrdenes.getSelectionModel().getSelectedItem();
+        if (orden == null) return;
+        if (!orden.puedeEliminarse()) {
+            new Alert(Alert.AlertType.ERROR, "No se puede eliminar una orden entregada").showAndWait();
+            return;
+        }
         if (!confirmar("¿Eliminar la orden " + orden.getCodigo() + "?")) {
             return;
         }
         try {
             ordenDAO.delete(orden);
-            ordenes.remove(orden);
+            cargarDB();
             handleLimpiar();
         } catch (SQLException e) {
             new Alert(Alert.AlertType.ERROR, "No se pudo eliminar la orden").showAndWait();
@@ -612,6 +632,7 @@ public class Controller {
             new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
         } catch (SQLException e) {
             cargarDB();
+            handleLimpiar();
             new Alert(Alert.AlertType.ERROR, "No se pudo guardar el cliente").showAndWait();
         }
     }
@@ -658,6 +679,7 @@ public class Controller {
     @FXML
     void handleEliminarCliente() {
         Cliente cliente = tableViewClientes.getSelectionModel().getSelectedItem();
+        if (cliente == null) return;
         for (Orden o : ordenes) {
             if (o.getCliente().getRut().equalsIgnoreCase(cliente.getRut())) {
                 new Alert(Alert.AlertType.ERROR, "El cliente tiene órdenes registradas").showAndWait();

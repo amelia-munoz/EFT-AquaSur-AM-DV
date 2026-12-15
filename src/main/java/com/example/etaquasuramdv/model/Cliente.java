@@ -1,12 +1,5 @@
 package com.example.etaquasuramdv.model;
 
-
-import com.example.etaquasuramdv.dao.ClienteDAO;
-import com.example.etaquasuramdv.dao.OrdenDAO;
-
-import java.sql.SQLException;
-import java.util.List;
-
 public class Cliente {
     private final String rut;
     private String nombres;
@@ -23,7 +16,6 @@ public class Cliente {
         if (rut == null) {
           throw new IllegalArgumentException("RUT inválido, use formato [10558678-K]");
         }
-
         rut = rut.trim().toUpperCase();
         if (!rut.matches("[0-9]{7,8}-[0-9K]")) {
             throw new IllegalArgumentException("RUT inválido, use formato [10558678-K]");
@@ -54,52 +46,33 @@ public class Cliente {
 
     //Setters
     public void setNombres(String nombres) {
-        if (!nombres.isBlank()) {
-            this.nombres = nombres;
-        } else {
+        if (nombres == null || nombres.isBlank()) {
             throw new IllegalArgumentException("Debe ingresar nombre(s)");
         }
+        this.nombres = nombres.trim();
     }
     public void setApellidos(String apellidos) {
-        if (!apellidos.isBlank()) {
-            this.apellidos = apellidos;
-        } else {
+        if (apellidos == null || apellidos.isBlank()) {
             throw new IllegalArgumentException("Debe ingresar apellidos");
         }
+        this.apellidos = apellidos.trim();
     }
     public void setTelefono(String telefono) {
-        if (!telefono.isBlank() && telefono.contains("+") && telefono.length() == 12) {
-            this.telefono = telefono;
-        } else {
+        if (telefono == null || !telefono.trim().matches("\\+56[0-9]{9}")) {
             throw new IllegalArgumentException("Debe ingresar un teléfono en formato [+56912345678]");
         }
+        this.telefono = telefono.trim();
     }
     public void setCorreo(String correo) {
-        if (!correo.isBlank() && correo.contains("@") && (correo.contains(".com") || correo.contains(".cl"))) {
-            this.correo = correo;
-        } else {
+        if (correo == null || !correo.trim().matches("\\S+@\\S+\\.\\S+")) {
             throw new IllegalArgumentException("Debe ingresar un correo válido");
         }
+        this.correo = correo.trim().toLowerCase();
     }
 
     //Métodos
     @Override
     public String toString() {
         return this.nombres + " " + this.apellidos ;
-    }
-    public void crear() throws SQLException {
-        ClienteDAO dao = new ClienteDAO();
-    }
-    public List<Cliente> leer() throws SQLException {
-        ClienteDAO dao = new ClienteDAO();
-        return dao.read();
-    }
-    public void actualizar() throws SQLException {
-        ClienteDAO dao = new ClienteDAO();
-        dao.update(this);
-    }
-    public void eliminar() throws SQLException {
-        ClienteDAO dao = new ClienteDAO();
-        dao.delete(this);
     }
 }

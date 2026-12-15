@@ -9,6 +9,7 @@ public class LavadoSeco extends Orden{
 
     //Constructor vacío
     public LavadoSeco() {
+        setServicio(ETipoServicio.LAVADO_SECO);
     }
     //Constructor sobrecargado
     public LavadoSeco(String codigo, LocalDate fechaIngreso, EModalidad modalidad, Cliente cliente, ECategoria categoria, int cantidadCategoria) {
@@ -25,12 +26,16 @@ public class LavadoSeco extends Orden{
     public int getCantidadCategoria() {
         return cantidadCategoria;
     }
+    @Override
     public double getValorBase() {
         return categoria.getValor() * cantidadCategoria;
     }
 
     //Setters
     public void setCategoria(ECategoria categoria) {
+        if (categoria == null) {
+            throw new IllegalArgumentException("Debe seleccionar una categoría");
+        }
         this.categoria = categoria;
     }
     public void setCantidadCategoria(int cantidadCategoria) {
@@ -39,29 +44,5 @@ public class LavadoSeco extends Orden{
         } else {
             throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
         }
-    }
-
-    // Métodos
-    @Override
-    public double calculoDescuento() {
-        if(getValorBase() >= 30000) {
-            return (getValorBase() * 0.1);
-        }
-        else {
-            return 0;
-        }
-    }
-    @Override
-    public double calculoRecargo() {
-        if(getModalidad() == EModalidad.EXPRESS) {
-            return ((getValorBase() - calculoDescuento()) * 0.2);
-        }
-        else {
-            return 0;
-        }
-    }
-    @Override
-    public double calculoFinal() {
-        return getValorBase() - calculoDescuento() + calculoRecargo();
     }
 }

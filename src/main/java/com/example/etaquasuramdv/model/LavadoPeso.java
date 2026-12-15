@@ -5,8 +5,12 @@ import java.time.LocalDate;
 public class LavadoPeso extends Orden{
     private double peso;
 
+    //Constante
+    private static final double PRECIO_KG = 3500;
+
     //Constructor vacío
     public LavadoPeso() {
+        setServicio(ETipoServicio.LAVADO_PESO);
     }
 
     //Constructor sobrecargado
@@ -20,9 +24,8 @@ public class LavadoPeso extends Orden{
     public double getPeso() {
         return peso;
     }
-    public double getValorBase() {
-        return peso * 3500;
-    }
+    @Override
+    public double getValorBase() { return peso * PRECIO_KG; }
 
     //Setters
     public void setPeso(double peso) {
@@ -31,29 +34,5 @@ public class LavadoPeso extends Orden{
         } else {
             throw new IllegalArgumentException("Ingrese un peso mayor o igual a 1 kg");
         }
-    }
-
-    // Métodos
-    @Override
-    public double calculoDescuento() {
-        if(getValorBase() >= 30000) {
-            return (getValorBase() * 0.1);
-        }
-        else {
-            return 0;
-        }
-    }
-    @Override
-    public double calculoRecargo() {
-        if(getModalidad() == EModalidad.EXPRESS) {
-            return ((getValorBase() - calculoDescuento()) * 0.2);
-        }
-        else {
-            return 0;
-        }
-    }
-    @Override
-    public double calculoFinal() {
-        return getValorBase() - calculoDescuento() + calculoRecargo();
     }
 }

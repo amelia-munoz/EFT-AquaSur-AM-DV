@@ -34,7 +34,11 @@ public class LavadoSeco extends Orden{
         this.categoria = categoria;
     }
     public void setCantidadCategoria(int cantidadCategoria) {
-        this.cantidadCategoria = cantidadCategoria;
+        if (cantidadCategoria > 0) {
+            this.cantidadCategoria = cantidadCategoria;
+        } else {
+            throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
+        }
     }
 
     // Métodos

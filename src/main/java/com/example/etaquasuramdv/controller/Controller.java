@@ -300,6 +300,7 @@ public class Controller {
         actualizarDetalle();
     }
 
+    // Limpiar
     @FXML
     void handleLimpiar() {
         this.clienteEditable = null;
@@ -359,6 +360,7 @@ public class Controller {
         actualizarDetalle();
     }
 
+    //Limpiar filtros
     @FXML
     void handleLimpiarFiltros() {
         txtBuscarOrden.setText("");
@@ -367,6 +369,12 @@ public class Controller {
         tableViewOrdenes.setItems(ordenes);
         tableViewClientes.setItems(clientes);
         actualizarDetalle();
+    }
+
+    //Confirmaciones
+    private boolean confirmar(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, mensaje);
+        return alerta.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK;
     }
 
     //Orden
@@ -415,6 +423,9 @@ public class Controller {
                 ordenDAO.create(crearOrden(txtCodigo.getText()));
             } else {
                 crearOrden(ordenEditable.getCodigo());
+                if (!confirmar("¿Guardar los cambios de la orden?")) {
+                    return;
+                }
                 this.ordenEditable.setCliente(cbCliente.getValue());
                 this.ordenEditable.setModalidad(cbModalidad.getValue());
                 if (ordenEditable instanceof LavadoPeso) {
@@ -504,13 +515,15 @@ public class Controller {
         this.btnRegistrarOrden.setText("Guardar cambios");
         this.btnLimpiarOrden.setText("Cancelar");
         this.btnRegistrarOrden.setDisable(false);
-
     }
 
     //Eliminar orden
     @FXML
     void handleEliminarOrden() {
         Orden orden = tableViewOrdenes.getSelectionModel().getSelectedItem();
+        if (!confirmar("¿Eliminar la orden " + orden.getCodigo() + "?")) {
+            return;
+        }
         try {
             ordenDAO.delete(orden);
             ordenes.remove(orden);
@@ -580,7 +593,10 @@ public class Controller {
                 }
                 clienteDAO.create(new Cliente(rut, nombres, apellidos, telefono, correo));
             } else {
-                new Cliente(rut, nombres, apellidos, telefono, correo); // solo valida antes de modificar
+                new Cliente(rut, nombres, apellidos, telefono, correo);
+                if (!confirmar("¿Guardar los cambios del cliente?")) {
+                    return;
+                }
                 clienteEditable.setNombres(nombres);
                 clienteEditable.setApellidos(apellidos);
                 clienteEditable.setTelefono(telefono);
@@ -644,6 +660,9 @@ public class Controller {
                 new Alert(Alert.AlertType.ERROR, "El cliente tiene órdenes registradas").showAndWait();
                 return;
             }
+        }
+        if (!confirmar("¿Eliminar al cliente " + cliente.getNombres() + " " + cliente.getApellidos() + "?")) {
+            return;
         }
         try {
             clienteDAO.delete(cliente);

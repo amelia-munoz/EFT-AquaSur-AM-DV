@@ -87,7 +87,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" HBox.hgrow="ALWAYS" />
-                              <ComboBox fx:id="cbCliente" onAction="#actualizarDetalle" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="26.0" prefWidth="200.0" promptText="Seleccione un cliente" />
+                              <ComboBox fx:id="cbCliente" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#actualizarDetalle" prefHeight="26.0" prefWidth="200.0" promptText="Seleccione un cliente" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="80.0" prefHeight="0.0" prefWidth="375.0">
@@ -109,7 +109,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" prefWidth="48.0" HBox.hgrow="ALWAYS" />
-                              <ComboBox fx:id="cbTpServicio" onAction="#handleTipoServicio" layoutX="263.0" layoutY="10.0" maxWidth="1.7976931348623157E308" prefWidth="200.0" />
+                              <ComboBox fx:id="cbTpServicio" layoutX="263.0" layoutY="10.0" maxWidth="1.7976931348623157E308" onAction="#handleTipoServicio" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="142.0" prefHeight="0.0" prefWidth="375.0">
@@ -120,7 +120,7 @@
                                  </font>
                               </Label>
                               <Pane prefHeight="26.0" HBox.hgrow="ALWAYS" />
-                              <ComboBox fx:id="cbModalidad" onAction="#actualizarDetalle" maxWidth="1.7976931348623157E308" prefWidth="200.0" />
+                              <ComboBox fx:id="cbModalidad" maxWidth="1.7976931348623157E308" onAction="#actualizarDetalle" prefWidth="200.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="16.0" layoutY="173.0" prefHeight="0.0" prefWidth="375.0">
@@ -427,13 +427,8 @@
                         </HBox>
                         <HBox prefWidth="524.0" spacing="5.0">
                            <children>
-                              <TextField fx:id="txtBuscarOrden" onKeyReleased="#handleBuscarOrdenes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="Código, nombres o apellidos" HBox.hgrow="ALWAYS" />
+                              <TextField fx:id="txtBuscarOrden" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onKeyReleased="#handleBuscarOrdenes" promptText="Código, nombres o apellidos" HBox.hgrow="ALWAYS" />
                               <ComboBox fx:id="cbFiltro" onAction="#handleFiltrarOrdenes" prefWidth="200.0" />
-                              <Button fx:id="btnBuscarOrdenes" onAction="#handleBuscarOrdenes" maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="Buscar">
-                                 <font>
-                                    <Font name="" size="12.0" />
-                                 </font>
-                              </Button>
                               <Button fx:id="btnLimpiarFiltrosOrdenes" maxHeight="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLimpiarFiltros" text="Limpiar filtros">
                                  <font>
                                     <Font name="" size="12.0" />
@@ -443,10 +438,10 @@
                         </HBox>
                      </children>
                   </VBox>
-                  <TableView fx:id="tableViewOrdenes" onMouseClicked="#cargarOrden" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
+                  <TableView fx:id="tableViewOrdenes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onMouseClicked="#cargarOrden" VBox.vgrow="ALWAYS">
                      <columns>
-                        <TableColumn fx:id="columnCodigo" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Código" />
-                        <TableColumn fx:id="columnCliente" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Cliente" />
+                        <TableColumn fx:id="columnCodigo" prefWidth="60.0" style="-fx-alignment: CENTER;" text="Código" />
+                        <TableColumn fx:id="columnCliente" prefWidth="170.0" style="-fx-alignment: CENTER;" text="Cliente" />
                         <TableColumn fx:id="columnFecha" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Fecha" />
                         <TableColumn fx:id="columnServicio" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Servicio" />
                         <TableColumn fx:id="columnModalidad" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Modalidad" />
@@ -519,12 +514,7 @@
                         </HBox>
                         <HBox prefWidth="524.0" spacing="5.0">
                            <children>
-                              <TextField fx:id="txtBuscarCliente" onKeyReleased="#handleBuscarClientes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="RUT, nombres o apellidos" HBox.hgrow="ALWAYS" />
-                              <Button fx:id="btnBuscarClientes" maxHeight="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleBuscarClientes" text="Buscar">
-                                 <font>
-                                    <Font name="" size="12.0" />
-                                 </font>
-                              </Button>
+                              <TextField fx:id="txtBuscarCliente" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onKeyReleased="#handleBuscarClientes" promptText="RUT, nombres o apellidos" HBox.hgrow="ALWAYS" />
                               <Button fx:id="btnLimpiarFiltrosClientes" maxHeight="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLimpiarFiltros" text="Limpiar filtros">
                                  <font>
                                     <Font name="" size="12.0" />
@@ -534,7 +524,7 @@
                         </HBox>
                      </children>
                   </VBox>
-                  <TableView fx:id="tableViewClientes" onMouseClicked="#cargarCliente" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
+                  <TableView fx:id="tableViewClientes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onMouseClicked="#cargarCliente" VBox.vgrow="ALWAYS">
                      <columns>
                         <TableColumn fx:id="columnRUT" prefWidth="120.0" style="-fx-alignment: CENTER;" text="RUT" />
                         <TableColumn fx:id="columnNombres" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Nombres" />

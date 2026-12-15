@@ -155,9 +155,6 @@ public class Controller {
     @FXML
     public void initialize() {
 
-        Cliente amelia = new Cliente("19107331-2", "Amelia", "Muñoz Fernández", "+56952350320", "amelia.mzfz@gmail.com");
-        clientes.add(amelia);
-
         //Prompts orden
         this.txtCodigo.setPromptText("AQ-001");
         this.cbCliente.setItems(clientes);

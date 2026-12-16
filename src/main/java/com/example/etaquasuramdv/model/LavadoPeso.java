@@ -2,7 +2,7 @@ package com.example.etaquasuramdv.model;
 
 import java.time.LocalDate;
 
-public class LavadoPeso extends Orden{
+public class LavadoPeso extends Orden {
     private double peso;
 
     //Constante
@@ -18,8 +18,11 @@ public class LavadoPeso extends Orden{
     public double getPeso() {
         return peso;
     }
+
     @Override
-    public double getValorBase() { return peso * PRECIO_KG; }
+    public double getValorBase() {
+        return peso * PRECIO_KG;
+    }
 
     //Setters
     public void setPeso(double peso) {

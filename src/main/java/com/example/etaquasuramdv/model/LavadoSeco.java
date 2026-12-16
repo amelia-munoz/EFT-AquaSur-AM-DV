@@ -2,14 +2,14 @@ package com.example.etaquasuramdv.model;
 
 import java.time.LocalDate;
 
-public class LavadoSeco extends Orden{
+public class LavadoSeco extends Orden {
 
     private ECategoria categoria;
     private int cantidadCategoria;
 
     //Constructor sobrecargado
     public LavadoSeco(String codigo, LocalDate fechaIngreso, EModalidad modalidad, Cliente cliente, ECategoria categoria, int cantidadCategoria) {
-        super(codigo, fechaIngreso, ETipoServicio.LAVADO_SECO, modalidad,  cliente);
+        super(codigo, fechaIngreso, ETipoServicio.LAVADO_SECO, modalidad, cliente);
         this.setCategoria(categoria);
         this.setCantidadCategoria(cantidadCategoria);
     }
@@ -18,9 +18,11 @@ public class LavadoSeco extends Orden{
     public ECategoria getCategoria() {
         return categoria;
     }
+
     public int getCantidadCategoria() {
         return cantidadCategoria;
     }
+
     @Override
     public double getValorBase() {
         return categoria.getValor() * cantidadCategoria;
@@ -33,6 +35,7 @@ public class LavadoSeco extends Orden{
         }
         this.categoria = categoria;
     }
+
     public void setCantidadCategoria(int cantidadCategoria) {
         if (cantidadCategoria > 0) {
             this.cantidadCategoria = cantidadCategoria;

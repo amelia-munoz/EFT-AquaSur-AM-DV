@@ -34,24 +34,31 @@ public abstract class Orden implements ICalculable {
     public String getCodigo() {
         return codigo;
     }
+
     public LocalDate getFechaIngreso() {
         return fechaIngreso;
     }
+
     public ETipoServicio getServicio() {
         return servicio;
     }
+
     public EModalidad getModalidad() {
         return modalidad;
     }
+
     public EEstado getEstado() {
         return estado;
     }
+
     public Cliente getCliente() {
         return cliente;
     }
+
     public double getValorFinal() {
         return calculoFinal();
     }
+
     public abstract double getValorBase();
 
     //Setters
@@ -61,12 +68,14 @@ public abstract class Orden implements ICalculable {
         }
         this.modalidad = modalidad;
     }
+
     public void setEstado(EEstado estado) {
         if (estado == null) {
             throw new IllegalArgumentException("El estado no puede ser nulo");
         }
         this.estado = estado;
     }
+
     public void setCliente(Cliente cliente) {
         if (cliente == null) {
             throw new IllegalArgumentException("Debe seleccionar un cliente");
@@ -78,21 +87,25 @@ public abstract class Orden implements ICalculable {
     public boolean consultaEstado() {
         return estado == EEstado.PENDIENTE;
     }
+
     public void cambiarEstado() {
         if (!consultaEstado()) {
             throw new IllegalArgumentException("La orden ya fue entregada");
         }
         setEstado(EEstado.ENTREGADA);
     }
+
     @Override
     public double calculoDescuento() {
         return getValorBase() >= MIN_DESCUENTO ? getValorBase() * DESCUENTO : 0;
     }
+
     @Override
     public double calculoRecargo() {
         return getModalidad() == EModalidad.EXPRESS
                 ? (getValorBase() - calculoDescuento()) * RECARGO_EXPRESS : 0;
     }
+
     @Override
     public double calculoFinal() {
         return getValorBase() - calculoDescuento() + calculoRecargo();

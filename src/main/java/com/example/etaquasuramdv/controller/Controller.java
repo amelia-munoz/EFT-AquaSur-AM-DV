@@ -12,10 +12,12 @@ import javafx.util.converter.LocalDateStringConverter;
 import com.example.etaquasuramdv.model.*;
 import com.example.etaquasuramdv.dao.ClienteDAO;
 import com.example.etaquasuramdv.dao.OrdenDAO;
+
 import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.util.Locale;
+
 import static java.time.format.DateTimeFormatter.ofPattern;
 
 public class Controller {
@@ -155,6 +157,7 @@ public class Controller {
     private final OrdenDAO ordenDAO = new OrdenDAO();
     private Orden ordenEditable;
     private Cliente clienteEditable;
+
     private void cargarDB() {
         try {
             clientes.setAll(clienteDAO.read());
@@ -287,6 +290,7 @@ public class Controller {
             mostrarMontos(0, 0, 0, 0);
         }
     }
+
     private void mostrarMontos(double base, double descuento, double recargo, double total) {
         this.lblValorBase.setText(formato.format(base));
         this.lblDescuento.setText(formato.format(descuento));
@@ -426,7 +430,9 @@ public class Controller {
                     throw new IllegalArgumentException("No se puede modificar una orden entregada");
                 }
                 Orden temporal = crearOrden(ordenEditable.getCodigo());
-                if (!confirmar("¿Guardar los cambios de la orden?")) { return; }
+                if (!confirmar("¿Guardar los cambios de la orden?")) {
+                    return;
+                }
                 ordenEditable.setCliente(temporal.getCliente());
                 ordenEditable.setModalidad(temporal.getModalidad());
                 if (ordenEditable instanceof LavadoPeso lp && temporal instanceof LavadoPeso tp) {
@@ -561,10 +567,12 @@ public class Controller {
     void handleBuscarOrdenes() {
         aplicarFiltros();
     }
+
     @FXML
     void handleFiltrarOrdenes() {
         aplicarFiltros();
     }
+
     private void aplicarFiltros() {
         ObservableList<Orden> filtradas = FXCollections.observableArrayList();
         String buscado = txtBuscarOrden.getText().toLowerCase();
@@ -577,13 +585,16 @@ public class Controller {
         tableViewOrdenes.setItems(filtradas);
         actualizarDetalle();
     }
+
     private boolean coincideTexto(Orden o, String buscado) {
         return o.getCodigo().toLowerCase().startsWith(buscado) || o.getCliente().getNombres().toLowerCase().contains(buscado) || o.getCliente().getApellidos().toLowerCase().contains(buscado);
     }
+
     private boolean coincideEstado(Orden o, String estado) {
         if (estado == null || estado.equals("Todos")) {
             return true;
-        } if (estado.equals("Pendiente")) {
+        }
+        if (estado.equals("Pendiente")) {
             return o.getEstado() == EEstado.PENDIENTE;
         }
         return o.getEstado() == EEstado.ENTREGADA;

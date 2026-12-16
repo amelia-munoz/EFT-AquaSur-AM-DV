@@ -12,7 +12,7 @@ public class Cliente {
         //[]: UN SOLO carácter de los que están dentro (no se usan comas para separar, porque la coma tambien es un caracter)
         //{}: Cuantificador; Indica cuantas veces debe aparecer el elemento que esta antes
         if (rut == null) {
-          throw new IllegalArgumentException("RUT inválido, use formato [10558678-K]");
+            throw new IllegalArgumentException("RUT inválido, use formato [10558678-K]");
         }
         rut = rut.trim().toUpperCase();
         if (!rut.matches("[0-9]{7,8}-[0-9K]")) {
@@ -29,15 +29,19 @@ public class Cliente {
     public String getRut() {
         return rut;
     }
+
     public String getNombres() {
         return nombres;
     }
+
     public String getApellidos() {
         return apellidos;
     }
+
     public String getTelefono() {
         return telefono;
     }
+
     public String getCorreo() {
         return correo;
     }
@@ -49,18 +53,21 @@ public class Cliente {
         }
         this.nombres = nombres.trim();
     }
+
     public void setApellidos(String apellidos) {
         if (apellidos == null || apellidos.isBlank()) {
             throw new IllegalArgumentException("Debe ingresar apellidos");
         }
         this.apellidos = apellidos.trim();
     }
+
     public void setTelefono(String telefono) {
         if (telefono == null || !telefono.trim().matches("\\+56[0-9]{9}")) {
             throw new IllegalArgumentException("Debe ingresar un teléfono en formato [+56912345678]");
         }
         this.telefono = telefono.trim();
     }
+
     public void setCorreo(String correo) {
         if (correo == null || !correo.trim().matches("\\S+@\\S+\\.\\S+")) {
             throw new IllegalArgumentException("Debe ingresar un correo válido");
@@ -71,6 +78,6 @@ public class Cliente {
     //Métodos
     @Override
     public String toString() {
-        return this.nombres + " " + this.apellidos ;
+        return this.nombres + " " + this.apellidos;
     }
 }
